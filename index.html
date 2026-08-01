@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="screen-orientation" content="landscape">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💙 For You</title>
+    <link rel="stylesheet" href="style_blue.css">
+    <link rel="stylesheet" href="gallery.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="navbar.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="games.css">
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="games.css">
+</head>
+<body>
+<!-- BALLOON SCREEN -->
+<audio id="bgMusic" src="river.mp3" loop preload="auto"></audio>
+<div id="balloon-screen">
+    <h1>A little something<br>just for you 💙</h1>
+    <div id="balloon-wrapper"></div>
+    <p id="balloon-tap-hint">Tap the balloon</p>
+</div>
+
+<!-- BURST HEARTS CONTAINER -->
+<div id="burst-hearts"></div>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen">
+    <div class="login-card">
+        <div class="login-icon">💙</div>
+        <h2 class="login-title">Welcome</h2>
+        <p class="login-subtitle">Enter your full name and<br>date of birth to continue</p>
+
+        <div class="login-field">
+            <label>Full Name</label>
+            <input type="text" id="login-name" placeholder="Start typing your name..." autocomplete="off" spellcheck="false">
+            <div id="login-suggestions"></div>
+        </div>
+        <div class="err-msg" id="err-name"></div>
+
+        <div class="login-field">
+            <label>Date of Birth</label>
+            <input type="text" id="login-dob" placeholder="DD.MM.YYYY" maxlength="10" inputmode="numeric">
+        </div>
+        <div class="err-msg" id="err-dob"></div>
+
+        <button id="login-enter">Continue →</button>
+    </div>
+</div>
+
+<!-- HEARTBEAT OVERLAY (shown after login) -->
+<div class="start-overlay" id="startOverlay" style="display:none;opacity:0;">
+    <div class="glass-card">
+        <div class="card-glow"></div>
+        <div class="card-icon">💓</div>
+        <h2 class="card-title">heartbeat.js</h2>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <p class="status-text" id="statusText">Ready to compile...</p>
+        <button class="start-btn" id="startBtn" disabled>
+            <span class="btn-text">Run heartbeat.js</span>
+            <span class="btn-shine"></span>
+        </button>
+    </div>
+</div>
+
+<!-- HEART CANVAS -->
+<canvas id="c"></canvas>
+
+<!-- SECRET LETTER -->
+<div class="letter-overlay" id="letterOverlay">
+    <div class="letter-card">
+        <button class="letter-close" id="letterClose">&times;</button>
+        <div class="letter-header">for you</div>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-sign">— coded with love by Alex</div>
+    </div>
+</div>
+
+<!-- BOTTOM MESSAGE -->
+<div class="msg" id="msg">
+    <p class="m1">I coded this heartbeat</p>
+    <p class="m2">for <span>you</span> 💗</p>
+</div>
+
+<script src="script_blue.js"></script>
+<script src="sound.js"></script>
+<script src="gallery.js"></script>
+<script src="login.js"></script>
+    <script>
+    // Restore chat user from session (page refresh)
+    (function() {
+        const u = sessionStorage.getItem('chatUser');
+        if (u && window.ChatModule) window.ChatModule.setUser(u);
+        // Also try after DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const u2 = sessionStorage.getItem('chatUser');
+            if (u2 && window.ChatModule) window.ChatModule.setUser(u2);
+        });
+    })();
+    </script>
+<script src="chat.js"></script>
+    <script src="games.js"></script>
+    <script src="navbar.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
